@@ -15,8 +15,7 @@ on:
 permissions:
   contents: read
 jobs:
-  fresh:
-    if: github.repository == 'horizon-rust/horizon'
+  fresh
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
