@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   source:
-    if: github.repository == 'horizon-rust/horizon'
+    
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -41,6 +41,7 @@ jobs:
           RELEASES_PAUSED: ${{ vars.RELEASES_PAUSED }}
         run: |
           set -euo pipefail
+ 
           [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || exit 1
           [[ "$(git rev-parse HEAD)" == "$COMMIT" ]] || exit 1
           if [[ "$PUBLISH" == true ]]; then
